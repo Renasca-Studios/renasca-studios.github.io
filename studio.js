@@ -1,7 +1,18 @@
+const nav = document.querySelector('nav')
+function syncHeader() {
+  nav.classList.toggle('scrolled', window.scrollY > 55)
+}
+syncHeader()
+window.addEventListener('scroll',syncHeader,{passive:true})
+
 const landscapes = [
   ['harbor','The river market','Sailboats at the river market in Buried Kingdom'],
   ['canyon','The canyon','An orange sandstone canyon carved by a winding river'],
-  ['river','The oasis','A stream running through a grove of palms'],
+  ['heights','Above the village','Terraced homes and rooftop gardens overlooking the market'],
+  ['street2','The spice stalls','Orange awnings along a sandstone street and steps up to the temple'],
+  ['shrineD','The shrine','A lantern-lit shrine between market stalls'],
+  ['streetnight','After sunset','Warm light spilling from the market stalls beneath teal awnings'],
+  ['tea','The tea house','Cushions and low tables on a sunlit rooftop'],
   ['lamps','Nightfall','Lanterns along the docks at dusk'],
   ['rider','The temple steps','A camel husk and its riders at the temple gates'],
   ['watch','The temple guard','Three armed guards block the temple door'],
@@ -39,9 +50,10 @@ function gallery(root, start) {
   return show
 }
 gallery(hero,0)
-const showShot = gallery(dialog,4)
+const village = landscapes.findIndex(([key])=>key==='heights')
+const showShot = gallery(dialog,village)
 document.querySelector('#view').addEventListener('click', ()=>{
-  showShot(4)
+  showShot(village)
   dialog.showModal()
 })
 dialog.querySelector('.close').addEventListener('click',()=>dialog.close())

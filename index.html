@@ -12,42 +12,48 @@
 <meta property="og:url" content="https://renasca-studios.github.io/">
 <meta property="og:image" content="https://renasca-studios.github.io/assets/harbor.webp">
 <meta name="theme-color" content="#101210">
-<link rel="icon" href="assets/renasca.webp">
+<link rel="icon" href="assets/renasca.svg">
 <link rel="preload" href="fonts/cinzel.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="studio.css">
-<script src="studio.js" defer></script>
+<link rel="stylesheet" href="studio.css?v=2">
+<script src="studio.js?v=2" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
  <symbol id="arrow" viewBox="0 0 32 20"><path d="M1 10h28M20 1l9 9-9 9"/></symbol>
  <symbol id="external" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2h11v11"/></symbol>
- <symbol id="crest" viewBox="0 0 72 84">
-   <g fill="none" stroke="currentColor"><circle cx="36" cy="42" r="29"/><path d="M36 0v10m0 64v10M0 42h11m50 0h11M12 18l6 6m36 36 6 6M12 66l6-6m36-36 6-6"/><path d="M36 5 69 42 36 79 3 42Z" opacity=".47"/></g>
-   <path fill="#ffdb91" d="m36 17 14 14-16-3Z"/><path fill="#ffc477" d="m36 17-2 11-13 5Z"/>
-   <path fill="#f58a45" d="m34 28 16 3-5 19-9 16 1-22Z"/><path fill="#c45430" d="m36 66 1-22 8 6Z"/>
-   <path fill="#a89f8c" d="m34 28-13 5 6 17 10-6Z"/><path fill="#766f64" d="m27 50 10-6-1 22Z"/>
- </symbol>
+ <symbol id="crest" viewBox="104 104 304 304"><path d="M256,120 L244,175 L262,220 L240,270 L258,330 L256,392 L197,300 L170,205 Z" fill="#4a4a52"/>
+<path d="M256,120 L244,175 L170,205 Z" fill="#5b5b64"/>
+<path d="M197,300 L258,330 L256,392 Z" fill="#34343a"/>
+<g stroke="#202024" stroke-width="2" stroke-linecap="round">
+<line x1="244" y1="175" x2="205" y2="195"/>
+<line x1="240" y1="270" x2="208" y2="255"/>
+</g>
+
+<path d="M256,120 L244,175 L262,220 L240,270 L258,330 L256,392 L315,300 L342,205 Z" fill="#ff7a45"/>
+<path d="M256,120 L244,175 L342,205 Z" fill="#ffb35c"/>
+<path d="M315,300 L258,330 L256,392 Z" fill="#e8542e"/></symbol>
 </svg>
 <a class="skip" href="#mods">Skip to mods</a>
-<main>
-<section class="hero" id="top" aria-label="Renasca Studios gallery">
- <img class="landscape" src="assets/harbor.webp" fetchpriority="high" alt="Sailboats docked by a desert oasis in Buried Kingdom" width="1920" height="1080">
  <nav aria-label="Main">
    <div><a href="#mods">Mods</a><a href="#development">In development</a></div>
    <a class="mark" href="#top" aria-label="Renasca Studios home"><svg><use href="#crest"/></svg></a>
-   <div><a href="/wiki/">Wiki <svg><use href="#external"/></svg></a><a href="https://discord.gg/rJez3V6mTR" target="_blank" rel="noopener">Discord <svg><use href="#external"/></svg></a></div>
+   <div><a href="/wiki/">Wiki <svg><use href="#external"/></svg></a><a class="discord" href="https://discord.gg/rJez3V6mTR" target="_blank" rel="noopener"><span>Join </span>Discord <svg><use href="#external"/></svg></a></div>
  </nav>
+<main>
+<section class="hero" id="top" aria-label="Renasca Studios gallery">
+ <img class="landscape" src="assets/harbor.webp" fetchpriority="high" alt="Sailboats docked by a desert oasis in Buried Kingdom" width="1920" height="1080">
+
  <div class="masthead">
-   <h1>Renasca <span><i></i>Studios<i></i></span></h1>
+   <h1>Renasca <span>Studios</span></h1>
  </div>
  <div class="gallery-foot">
-   <div class="scene" aria-live="polite"><span class="number">01</span><span class="line"></span><span id="place">The river market</span></div>
+   <div class="scene" aria-live="polite"><span class="number">01</span><span id="place">The river market</span></div>
    <a class="down" href="#mods">Explore Minecraft mods<svg><use href="#arrow"/></svg></a>
    <div class="controls"><button aria-label="Previous landscape" data-direction="-1"><svg><use href="#arrow"/></svg></button><button aria-label="Next landscape" data-direction="1"><svg><use href="#arrow"/></svg></button></div>
  </div>
 </section>
 <section class="mods measure" id="mods">
- <div class="rule"><i></i></div>
+
  <h2>Minecraft mods</h2>
  <div class="index">
    <div class="choices" aria-label="Select a mod">
@@ -99,7 +105,7 @@
  </div>
 </section>
 <section id="development">
- <div class="measure"><div class="rule"><i></i></div><h2>In development</h2></div>
+ <div class="measure"><h2>In development</h2></div>
  <div class="kingdom">
   <img class="landscape" src="assets/rider.webp" alt="A camel husk and its riders outside the temple at sunset" width="1920" height="1080" loading="lazy">
   <div class="story">
