@@ -7,19 +7,22 @@
 <meta name="description" content="Rediscover Minecraft with Renasca Studios. Explore our survival mods and preview Neofactum, an upcoming RPG modpack for solo and co-op play.">
 <link rel="canonical" href="https://renasca-studios.github.io/">
 <meta property="og:title" content="Renasca Studios">
-<meta property="og:description" content="Minecraft, made anew. We make mods for the moment you try something on a hunch, it works, and you call a friend over to see.">
+<meta property="og:description" content="Explore our Minecraft survival mods, visit Buried Kingdom and see what we’re building for Neofactum.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://renasca-studios.github.io/">
 <meta property="og:image" content="https://renasca-studios.github.io/assets/harbor.webp">
 <meta name="theme-color" content="#101210">
 <link rel="icon" href="assets/renasca.svg">
 <link rel="preload" href="fonts/cinzel.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="studio.css?v=4">
-<script src="studio.js?v=2" defer></script>
+<link rel="stylesheet" href="studio.css?v=5">
+<script src="studio.js?v=3" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
- <symbol id="arrow" viewBox="0 0 32 20"><path d="M1 10h28M20 1l9 9-9 9"/></symbol>
+ <symbol id="ornament" viewBox="0 0 94 32">
+   <path d="M47 1 57 12 47 31 37 12Z M37 12H57L47 7Z M47 7V31 M32 12 25 9 13 14 25 17 32 12 26 24 M62 12 69 9 81 14 69 17 62 12 68 24"/>
+   <path fill="currentColor" d="M47 7 57 12 47 31Z M1 14 6 12 9 14 6 16Z M93 14 88 12 85 14 88 16Z"/>
+ </symbol>
  <symbol id="external" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2h11v11"/></symbol>
  <symbol id="crest" viewBox="104 104 304 304"><path d="M256,120 L244,175 L262,220 L240,270 L258,330 L256,392 L197,300 L170,205 Z" fill="#4a4a52"/>
 <path d="M256,120 L244,175 L170,205 Z" fill="#5b5b64"/>
@@ -34,27 +37,36 @@
 <path d="M315,300 L258,330 L256,392 Z" fill="#e8542e"/></symbol>
 </svg>
 <a class="skip" href="#mods">Skip to mods</a>
- <nav aria-label="Main">
-   <div><a href="#mods">Mods</a><a href="#development">In development</a></div>
-   <a class="mark" href="#top" aria-label="Renasca Studios home"><svg><use href="#crest"/></svg></a>
-   <div><a href="/wiki/">Wiki <svg><use href="#external"/></svg></a><a class="discord" href="https://discord.gg/rJez3V6mTR" target="_blank" rel="noopener"><span>Join </span>Discord <svg><use href="#external"/></svg></a></div>
- </nav>
+<nav aria-label="Main">
+  <a class="mark" href="#top" aria-label="Renasca Studios home"><svg aria-hidden="true"><use href="#crest"/></svg><span>Renasca Studios</span></a>
+  <button id="menu" aria-expanded="false" aria-controls="navigation">
+    <span class="desktop-label">Projects</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m2 5 6 6 6-6"/></svg>
+    <span class="mobile-label">Menu</span>
+  </button>
+  <div id="navigation" hidden>
+    <a href="#mods">Minecraft mods</a>
+    <a href="#development">In development</a>
+    <a href="#neofactum">Neofactum</a>
+    <a class="mobile-wiki" href="/wiki/">Wiki</a>
+  </div>
+  <a class="wiki" href="/wiki/">Wiki</a>
+  <a class="discord" href="https://discord.gg/rJez3V6mTR"><span>Join </span>Discord</a>
+</nav>
 <main>
-<section class="hero" id="top" aria-label="Renasca Studios gallery">
- <img class="landscape" src="assets/harbor.webp" fetchpriority="high" alt="Sailboats docked by a desert oasis in Buried Kingdom" width="1920" height="1080">
-
+<section class="hero" id="top" aria-label="Renasca Studios">
+ <video class="landscape" poster="assets/harbor.webp" muted playsinline loop preload="none" width="1920" height="1080" aria-hidden="true">
+    <source media="(max-width: 760px)" src="assets/oasis-mobile.mp4" type="video/mp4">
+    <source src="assets/oasis.mp4" type="video/mp4">
+ </video>
  <div class="masthead">
    <h1>Renasca <span>Studios</span></h1>
  </div>
- <div class="gallery-foot">
-   <div class="scene" aria-live="polite"><span class="number">01</span><span id="place">The river market</span></div>
-   <a class="down" href="#mods">Explore Minecraft mods<svg><use href="#arrow"/></svg></a>
-   <div class="controls"><button aria-label="Previous landscape" data-direction="-1"><svg><use href="#arrow"/></svg></button><button aria-label="Next landscape" data-direction="1"><svg><use href="#arrow"/></svg></button></div>
- </div>
+ <button class="motion" aria-label="Pause background video" hidden>
+   <svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M5 3h3v14H5zM12 3h3v14h-3z"/><path class="play" d="M5 2l12 8-12 8z"/></svg>
+ </button>
 </section>
 <section class="mods measure" id="mods" aria-label="Minecraft mods">
- <h2>Minecraft, made anew</h2>
- <p class="purpose">We make mods for the moment you try something on a hunch, it works, and you call a friend over to see.</p>
+ <h2><svg class="ornament" aria-hidden="true"><use href="#ornament"/></svg>Minecraft, made anew</h2>
  <div class="index">
    <div class="choices" aria-label="Select a mod">
      <a href="#regalia">Regalia</a>
@@ -105,20 +117,21 @@
  </div>
 </section>
 <section id="development">
- <div class="measure"><h2>In development</h2></div>
+ <div class="measure"><h2><svg class="ornament" aria-hidden="true"><use href="#ornament"/></svg>In development</h2></div>
  <div class="kingdom">
   <img class="landscape" src="assets/rider.webp" alt="A camel husk and its riders outside the temple at sunset" width="1920" height="1080" loading="lazy">
   <div class="story">
     <h3>Buried<br>Kingdom</h3>
     <p>Three villages guard the keys to a pyramid. Take the first key and a sandstorm rolls in. The villagers know what’s buried inside.</p>
-    <button id="view">View screenshots <svg><use href="#arrow"/></svg></button>
+    <button id="view">View screenshots</button>
   </div>
  </div>
  <div class="previews measure">
-   <a href="/wiki/afflicta/"><strong>Afflicta</strong><span>Chain lightning between enemies and turn Dragon’s Breath into a curse.</span><svg><use href="#arrow"/></svg></a>
-   <a href="/wiki/player-combat-evolved/"><strong>Player Combat Evolved</strong><span>Dodge a swing, lunge with a sword or throw your axe.</span><svg><use href="#arrow"/></svg></a>
-   <a href="/wiki/heartsight/"><strong>Heartsight</strong><span>See health, absorption and effects above players and mobs.</span><svg><use href="#arrow"/></svg></a>
+   <a href="/wiki/afflicta/"><strong>Afflicta</strong><span>Chain lightning between enemies and turn Dragon’s Breath into a curse.</span></a>
+   <a href="/wiki/player-combat-evolved/"><strong>Player Combat Evolved</strong><span>Dodge a swing, lunge with a sword or throw your axe.</span></a>
+   <a href="/wiki/heartsight/"><strong>Heartsight</strong><span>See health, absorption and effects above players and mobs.</span></a>
  </div>
+ <svg class="ornament" aria-hidden="true"><use href="#ornament"/></svg>
  <div id="neofactum" class="modpack">
    <img class="landscape" src="assets/neofactum.webp" alt="Autumn trees reflected in a river between two cliffs in Neofactum" width="1600" height="900" loading="lazy">
    <div>
@@ -141,7 +154,7 @@
 <dialog aria-label="Buried Kingdom screenshots">
  <button class="close" aria-label="Close gallery" autofocus>×</button>
  <img alt="" width="1920" height="1080">
- <div class="dialog-foot"><span aria-live="polite"></span><div class="controls"><button aria-label="Previous screenshot" data-direction="-1"><svg><use href="#arrow"/></svg></button><button aria-label="Next screenshot" data-direction="1"><svg><use href="#arrow"/></svg></button></div></div>
+ <div class="dialog-foot"><span aria-live="polite"></span><div class="controls"><button aria-label="Previous screenshot" data-direction="-1">Previous</button><button aria-label="Next screenshot" data-direction="1">Next</button></div></div>
 </dialog>
 </body>
 </html>
