@@ -150,3 +150,9 @@ dialog img{width:100%;aspect-ratio:16/9;object-fit:contain}
 @media(max-width:365px){nav,nav.scrolled{gap:12px}nav.scrolled .mark span,nav:has([aria-expanded=true]) .mark span,nav .mark:focus-visible span{display:none}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
 @media(forced-colors:active){h1{color:CanvasText}}
+.older{padding-block:clamp(56px,7vw,130px)}
+.previous{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,90px)}
+.previous article{scroll-margin-top:100px}
+.previous h3{font-size:clamp(24px,2.6vw,44px)}
+.previous .etch img{width:27%}
+@media(max-width:760px){.previous{grid-template-columns:1fr;gap:46px}}
