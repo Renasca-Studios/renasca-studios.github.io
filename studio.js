@@ -5,35 +5,17 @@ function syncHeader() {
 syncHeader()
 window.addEventListener('scroll',syncHeader,{passive:true})
 
-const landscapes = [
-  ['harbor','The river market','Sailboats at the river market in Buried Kingdom'],
-  ['canyon','The canyon','An orange sandstone canyon carved by a winding river'],
-  ['heights','Above the village','Terraced homes and rooftop gardens overlooking the market'],
-  ['street2','The spice stalls','Orange awnings along a sandstone street and steps up to the temple'],
-  ['shrineD','The shrine','A lantern-lit shrine between market stalls'],
-  ['streetnight','After sunset','Warm light spilling from the market stalls beneath teal awnings'],
-  ['tea','The tea house','Cushions and low tables on a sunlit rooftop'],
-  ['lamps','Nightfall','Lanterns along the docks at dusk'],
-  ['rider','The temple steps','A camel husk and its riders at the temple gates'],
-  ['watch','The temple guard','Three armed guards block the temple door'],
-  ['arch','The arch','A sweeping sandstone arch above the dunes']
-]
 const menu = nav.querySelector('#menu')
-const navigation = nav.querySelector('#navigation')
-function toggleMenu(open) {
-  menu.setAttribute('aria-expanded', String(open))
-  navigation.hidden = !open
-}
-menu.addEventListener('click', () => toggleMenu(navigation.hidden))
+const projects = nav.querySelector('.projects-menu')
 document.addEventListener('click', event => {
-  if (!menu.contains(event.target)) toggleMenu(false)
+  if (!menu.contains(event.target)) projects.open = false
 })
 document.addEventListener('focusin', event => {
-  if (!navigation.contains(event.target) && event.target !== menu) toggleMenu(false)
+  if (!projects.contains(event.target)) projects.open = false
 })
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !navigation.hidden) {
-    toggleMenu(false)
+  if (event.key === 'Escape' && projects.open) {
+    projects.open = false
     menu.focus()
   }
 })
@@ -66,15 +48,16 @@ if (!reduced.matches && !navigator.connection?.saveData) startFilm()
 else showPlayback()
 
 const dialog = document.querySelector('dialog')
+const landscapes = document.querySelectorAll('.screenshots a')
 const image = dialog.querySelector('img')
 const caption = dialog.querySelector('[aria-live]')
 let current = 0
 function showShot(index) {
   current = (index + landscapes.length) % landscapes.length
-  const [path, name, alt] = landscapes[current]
-  image.src = 'assets/' + path + '.webp'
-  image.alt = alt
-  caption.textContent = name + '  /  ' + (current + 1) + ' of ' + landscapes.length
+  const shot = landscapes[current]
+  image.src = shot.href
+  image.alt = shot.title
+  caption.textContent = shot.textContent + '  /  ' + (current + 1) + ' of ' + landscapes.length
   if (!reduced.matches) image.animate([{opacity:.4},{opacity:1}],{duration:300})
 }
 for (const button of dialog.querySelectorAll('[data-direction]')) {
@@ -86,7 +69,9 @@ dialog.addEventListener('keydown', event => {
     showShot(current + (event.key === 'ArrowRight' ? 1 : -1))
   }
 })
-document.querySelector('#view').addEventListener('click', () => {
+document.querySelector('#view').addEventListener('click', event => {
+  if (!dialog.showModal) return
+  event.preventDefault()
   showShot(0)
   dialog.showModal()
 })
