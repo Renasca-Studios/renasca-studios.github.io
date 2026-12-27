@@ -1,0 +1,33 @@
+@font-face{font-family:Cinzel;src:url(../fonts/cinzel.ttf);font-weight:400 900;font-display:swap}
+@font-face{font-family:Manrope;src:url(../fonts/manrope.ttf);font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  color:#fff5dd;
+  font:500 1rem/1.6 Manrope,sans-serif;
+  min-height:100vh;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  padding:clamp(22px,5vh,56px) 7vw;
+  background:
+    linear-gradient(0deg,#0b100ff5,transparent 72%,#0b100f77),
+    linear-gradient(90deg,#0b100fb8,transparent 75%),
+    #101210 url(../assets/neofactum.webp) center / cover;
+}
+a{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:inherit;font:650 clamp(17px,2vw,22px) Cinzel,serif}
+main{margin:auto 0 5vh;padding-top:20vh}
+h1{font:600 clamp(34px,11vw,110px)/1.08 Cinzel,serif;margin:0;letter-spacing:-.02em;text-shadow:0 3px 26px #12110899}
+p{max-width:45ch;margin:1.1rem 0 0}
+#version{color:#f5c481;margin:6px 0 28px;font-weight:700;font-size:clamp(16px,1.8vw,20px)}
+button{font:800 1rem Manrope,sans-serif;background:#f5c481;color:#201708;border:0;padding:17px 28px;cursor:pointer;border-radius:3px}
+button:hover{background:#ffda9e}
+button:disabled{cursor:progress}
+:focus-visible{outline:3px solid white;outline-offset:5px}
+#status{color:#ffe4ba}
+#status:empty{margin:0}
+@media(max-width:600px){
+  body{background-position:58% center}
+  button{width:100%}
+  main{margin-bottom:2vh}
+}
