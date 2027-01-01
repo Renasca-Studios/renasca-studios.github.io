@@ -28,7 +28,7 @@ nav a,nav button{white-space:nowrap;line-height:1.25}
 nav .discord{color:#20170c;background:var(--gold);text-shadow:none;padding:12px 20px;font-weight:780}
 nav .discord:hover{color:#20170c;background:#ffedcb}
 nav .mark{margin-right:auto;display:flex;align-items:center;gap:8px;font:600 clamp(18px,1.5vw,25px) Cinzel,serif;letter-spacing:-.04em}
-.mark svg,.signature svg{width:48px;height:48px;stroke:none;filter:drop-shadow(0 2px 4px #0008)}
+.mark img,.signature img{width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 2px 4px #0008)}
 .mark span{display:none}
 .scrolled .mark span,nav:has(.projects-menu[open]) .mark span,.mark:focus-visible span{display:inline}
 #menu{display:flex;align-items:center;gap:9px;min-height:44px;text-shadow:inherit;anchor-name:--menu}
@@ -110,7 +110,7 @@ article a svg,footer a:not(.signature) svg{width:.77em;margin:-.22em 0 0 .48em}
 footer{background:#0b0d0b}
 footer .measure{display:grid;grid-template-columns:auto auto;align-items:center;gap:26px 0;padding-block:52px}
 .signature{gap:14px;font-size:23px}
-.signature svg{width:47px;height:47px}
+.signature img{width:47px;height:47px}
 footer .measure div,footer p:last-child{justify-self:end}
 footer p{color:#aaa79d;font-size:13px}
 dialog{background:#080a09f7;color:var(--ivory);border:none;padding:0;width:min(94vw,143vh);overflow:visible}
@@ -141,7 +141,7 @@ dialog img{width:100%;aspect-ratio:16/9;object-fit:contain}
  .mobile-label,#navigation .mobile-wiki{display:block}
  #navigation{inset:100% 0 auto;max-height:calc(100dvh - 64px);overflow:auto;padding:6px 5vw 16px;font-size:17px}
  #navigation a{padding-inline:0}
- .mark svg{width:38px;height:44px}
+ .mark img{width:38px;height:38px}
  nav .mark{gap:4px;font-size:15px;line-height:1.04}
  .mark span{white-space:normal;max-width:86px}
  h1{font-size:15vw}
